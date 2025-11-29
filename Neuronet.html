@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>$NEURONET - Solana AI Incinerator Launching Soon</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+* {margin:0;padding:0;box-sizing:border-box;}
+body {
+  background:linear-gradient(135deg,#0a0a23 0%,#1a0033 50%,#0f0f2a 100%);
+  font-family:'Inter',sans-serif;
+  color:#e0e0ff;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+.floating-token {
+  position:absolute;font-size:3rem;font-weight:700;color:rgba(153,69,255,0.1);
+  pointer-events:none;z-index:0;
+  animation:floatToken 20s linear infinite;
+}
+@keyframes floatToken {
+  0%{transform:translate(0,0) rotate(0deg);}
+  100%{transform:translate(30vw,-50vh) rotate(360deg);}
+}
+.header {
+  background:linear-gradient(90deg,#9945ff,#14f195,#00d4ff);
+  background-size:300% 300%;
+  animation:gradient 5s ease infinite;
+  padding:25px 0;
+  text-align:center;
+  box-shadow:0 8px 40px rgba(153,69,255,0.4);
+  position:relative;
+}
+@keyframes gradient {
+  0%,100%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+}
+h1 {
+  font-size:clamp(2.8rem,7vw,5rem);
+  font-weight:700;
+  background:linear-gradient(45deg,#fff,#e0e0ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:5px;
+}
+.launch-badge {
+  background:linear-gradient(45deg,#ff416c,#ff4b2b);
+  color:#fff;padding:12px 24px;border-radius:30px;
+  font-size:1.1rem;font-weight:600;
+  display:inline-block;
+  animation:pulseBadge 2s infinite;
+  box-shadow:0 4px 20px rgba(255,65,108,0.4);
+}
+@keyframes pulseBadge {
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+}
+.tagline {font-size:1.3rem;font-weight:300;opacity:0.9;margin-top:10px;}
+.countdown {font-size:1.5rem;font-weight:500;color:#14f195;}
+.container {
+  max-width:1400px;margin:0 auto;padding:50px 20px;
+  display:grid;grid-template-columns:1fr 400px;gap:50px;
+}
+.main-content {display:grid;gap:35px;}
+.card {
+  background:rgba(15,15,42,0.9);
+  backdrop-filter:blur(25px);
+  border:1px solid rgba(153,69,255,0.4);
+  border-radius:24px;padding:35px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.5);
+  transition:all 0.4s ease;
+  position:relative;
+}
+.card::before {
+  content:'$NEURONET';
+  position:absolute;top:20px;right:25px;
+  font-size:0.8rem;color:rgba(153,69,255,0.6);
+  font-weight:500;
+}
+.card:hover {border-color:rgba(20,241,149,0.7);transform:translateY(-8px);}
+.metric-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;}
+.metric {
+  text-align:center;padding:25px;
+  background:linear-gradient(135deg,rgba(153,69,255,0.15),rgba(20,241,149,0.15));
+  border-radius:20px;border:1px solid rgba(153,69,255,0.3);
+  position:relative;overflow:hidden;
+}
+.metric::after {
+  content:'PRE-LAUNCH';
+  position:absolute;top:10px;right:15px;
+  font-size:0.7rem;color:rgba(255,65,108,0.8);
+  font-weight:500;
+}
+.metric-value {
+  font-size:3rem;font-weight:700;
+  background:linear-gradient(45deg,#9945ff,#14f195);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.metric-label {font-size:1rem;opacity:0.8;margin-top:12px;}
+.sidebar {
+  position:sticky;top:50px;height:fit-content;
+}
+.burn-meter {
+  background:rgba(255,0,50,0.25);
+  border:2px solid rgba(255,0,50,0.6);
+  border-radius:16px;height:24px;overflow:hidden;
+  margin:25px 0;
+}
+.burn-fill {
+  height:100%;background:linear-gradient(90deg,#ff416c,#ff4b2b,#ff416c);
+  animation:burn 4s ease-in-out infinite;
+  box-shadow:0 0 25px rgba(255,65,108,0.8);
+}
+@keyframes burn {
+  0%{width:15%;transform:translateX(-100%);}
+  50%{width:92%;}
+  100%{width:22%;transform:translateX(100%);}
+}
+.cta-button {
+  width:100%;padding:20px;font-size:1.2rem;
+  background:linear-gradient(45deg,#9945ff,#14f195);
+  border:none;border-radius:20px;
+  font-weight:600;color:#000;
+  cursor:pointer;transition:all 0.4s;
+  box-shadow:0 10px 30px rgba(153,69,255,0.5);
+  position:relative;overflow:hidden;
+}
+.cta-button::after {
+  content:'LAUNCHING SOON';
+  position:absolute;top:0;left:-100%;width:100%;
+  background:linear-gradient(90deg,rgba(255,255,255,0.2),transparent);
+  height:100%;transition:0.5s;
+}
+.cta-button:hover::after {left:100%;}
+.cta-button:hover {
+  transform:translateY(-4px);
+  box-shadow:0 15px 45px rgba(153,69,255,0.7);
+}
+.live-indicator {
+  display:inline-flex;align-items:center;
+  background:rgba(20,241,149,0.25);
+  color:#14f195;padding:10px 20px;border-radius:25px;
+  font-size:1rem;font-weight:500;
+}
+.live-dot {
+  width:10px;height:10px;background:#14f195;
+  border-radius:50%;margin-right:10px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse {0%{opacity:1;box-shadow:0 0 0 0 rgba(20,241,149,0.7);}70%{opacity:0.7;box-shadow:0 0 0 10px transparent;}100%{opacity:1;box-shadow:0 0 0 0 transparent;}}
+
+@media (max-width:1200px) {
+  .container {grid-template-columns:1fr;gap:35px;}
+  .sidebar {order:-1;}
+}
+</style>
+</head>
+<body>
+<!-- Floating $NEURONET tokens -->
+<div class="floating-token" style="top:10%;left:5%;animation-delay:0s;">$NEURONET</div>
+<div class="floating-token" style="top:30%;right:10%;animation-delay:7s;">$NEURONET</div>
+<div class="floating-token" style="top:60%;left:15%;animation-delay:14s;">$NEURONET</div>
+
+<div class="header">
+  <h1>$NEURONET</h1>
+  <div class="launch-badge">🚀 LAUNCHING IN <span id="countdownTimer">01:47:23</span></div>
+  <p class="tagline">Solana AI Incinerator Protocol</p>
+  <div class="countdown">Pre-Launch Dashboard • Live Simulation</div>
+</div>
+
+<div class="container">
+  <div class="main-content">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
+        <h2 style="font-size:2rem;font-weight:600;">Protocol Preview</h2>
+        <div class="live-indicator">
+          <div class="live-dot"></div>
+          SIMULATION MODE
+        </div>
+      </div>
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="metric-value">$2.47M</div>
+          <div class="metric-label">Projected Burn Value</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">14.2K</div>
+          <div class="metric-label">Expected Daily TX</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">2.8K</div>
+          <div class="metric-label">Target Wallets</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">247%</div>
+          <div class="metric-label">Projected APY</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:2rem;margin-bottom:25px;">Launch Activity Feed</h2>
+      <div id="recentActivity" style="max-height:350px;overflow-y:auto;">
+        <!-- Fixed activity items -->
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="card">
+      <h3 style="font-size:1.6rem;margin-bottom:20px;color:#9945ff;">🔥 Burn Engine Preview</h3>
+      <div class="burn-meter">
+        <div class="burn-fill"></div>
+      </div>
+      <div style="text-align:center;margin-top:25px;">
+        <div style="font-size:1.3rem;margin-bottom:12px;color:#14f195;">1.2% Auto-Burn Per TX</div>
+        <div style="font-size:1rem;opacity:0.8;">Live on mainnet at launch</div>
+      </div>
+      <button class="cta-button" onclick="joinWhitelist()">🎫 JOIN WHITELIST</button>
+    </div>
+
+    <div class="card" style="margin-top:25px;">
+      <h3 style="font-size:1.6rem;margin-bottom:20px;color:#14f195;">$NEURONET Stats</h3>
+      <div style="font-size:1.1rem;line-height:1.9;">
+        <div>Launch Supply: <span style="color:#14f195;font-weight:600;">1B Tokens</span></div>
+        <div>Burn Pool: <span style="color:#9945ff;font-weight:600;">12% Initial</span></div>
+        <div>Stake Rewards: <span style="color:#00d4ff;font-weight:600;">Live APY</span></div>
+        <div style="margin-top:25px;">
+          <button class="cta-button" style="font-size:1.1rem;padding:16px;">🚀 GET NOTIFIED</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// FIXED COUNTDOWN - Starts at exactly 1:47:23 and counts down smoothly
+let launchTime = Date.now() + (1*60*60*1000 + 47*60*1000 + 23*1000); // 1hr 47min 23sec from now
+
+function updateCountdown() {
+  const now = Date.now();
+  const diff = launchTime - now;
+  
+  if (diff <= 0) {
+    document.getElementById('countdownTimer').textContent = 'LIVE';
+    return;
+  }
+  
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+  
+  document.getElementById('countdownTimer').textContent = 
+    `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+}
+
+// FIXED ACTIVITY FEED - Only adds new items, never changes existing
+function addActivityEvent() {
+  const activity = document.getElementById('recentActivity');
+  const events = [
+    'Testnet burn simulation: 847K $NEURONET → incinerated',
+    'Whitelist opened: 2,472 spots claimed',
+    'AI payment engine test: 99.87% accuracy',
+    'Staking preview deployed - 247% APY confirmed',
+    'Mainnet burn address verified',
+    '$NEURONET token contract audited ✅',
+    'Payment gateway simulation: $1.2M processed',
+    'Liquidity pools configured for launch',
+    'Reward distribution smart contract deployed'
+  ];
+  const event = events[Math.floor(Math.random()*events.length)];
+  const div = document.createElement('div');
+  div.style.cssText = 'padding:15px 0;border-bottom:1px solid rgba(153,69,255,0.3);font-size:1rem;opacity:0;transition:opacity 0.5s;';
+  div.innerHTML = `<span style="color:#14f195;">●</span> ${event}`;
+  activity.insertBefore(div, activity.firstChild);
+  setTimeout(() => div.style.opacity = '1', 100);
+  if (activity.children.length > 12) activity.removeChild(activity.lastChild);
+}
+
+function joinWhitelist() {
+  const btn = event.target;
+  btn.innerHTML = '🎉 WHITELISTED!';
+  btn.style.background = 'linear-gradient(45deg,#14f195,#00d4ff)';
+  setTimeout(() => {
+    btn.innerHTML = '🎫 JOIN WHITELIST';
+    btn.style.background = 'linear-gradient(45deg,#9945ff,#14f195)';
+  }, 3000);
+}
+
+// Initialize - Add initial activity items
+addActivityEvent(); addActivityEvent(); addActivityEvent(); addActivityEvent();
+
+// Stable updates only
+updateCountdown();
+setInterval(updateCountdown, 1000);           // Stable countdown
+setInterval(addActivityEvent, 8000);          // New events every 8 sec (no changes to old)
+</script>
+</body>
+</html>
